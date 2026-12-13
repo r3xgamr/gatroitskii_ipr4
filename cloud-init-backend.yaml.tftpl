@@ -1,0 +1,29 @@
+#cloud-config
+write_files:
+  - path: /opt/hw4/server.py
+    owner: root:root
+    permissions: "0755"
+    content: |
+      ${replace(server_script, "\n", "\n      ")}
+  - path: /etc/systemd/system/hw4-web.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=HSE HW4 simple web service
+      After=network.target
+
+      [Service]
+      Type=simple
+      Environment=INSTANCE_NAME=${instance_name}
+      Environment=HOST=0.0.0.0
+      Environment=PORT=8080
+      ExecStart=/usr/bin/python3 /opt/hw4/server.py
+      Restart=always
+      RestartSec=2
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, hw4-web.service]

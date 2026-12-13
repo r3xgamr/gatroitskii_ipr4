@@ -1,0 +1,7 @@
+flowchart TD
+    Internet --> ALB["External Application Load Balancer :80"]
+    ALB --> SG["ALB security group"]
+    SG --> B1["backend-d<br/>private VM :8080<br/>ru-central1-d"]
+    SG --> B2["backend-e<br/>private VM :8080<br/>ru-central1-e"]
+    Admin["admin VM<br/>public SSH only<br/>ru-central1-a"] -. "direct :8080 denied" .-> B1
+    Admin -. "direct :8080 denied" .-> B2
