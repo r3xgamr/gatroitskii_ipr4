@@ -1,6 +1,3 @@
-# Copy this file to terraform.tfvars and fill in your own values.
-# These are identifiers and a local public-key path, not passwords or private keys.
-
 cloud_id            = "YOUR_CLOUD_ID"
 folder_id           = "YOUR_FOLDER_ID"
 ssh_public_key_path = "C:/Users/YOU/.ssh/id_ed25519.pub"
