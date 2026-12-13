@@ -1,6 +1,4 @@
 locals {
-  # The quota screenshots show available Compute capacity in zones a, d and e.
-  # Keep one 1-vCPU VM in each zone to stay within the per-zone quota.
   admin_zone = "ru-central1-a"
 
   backend_subnets = {
@@ -105,7 +103,6 @@ resource "yandex_compute_instance" "admin" {
   }
 }
 
-# Level 8: private backend VMs. They have no public/NAT IP addresses.
 resource "yandex_vpc_security_group" "alb" {
   name       = "${var.name_prefix}-alb-sg"
   network_id = yandex_vpc_network.hw4.id
